@@ -1,0 +1,86 @@
+<!--/**
+ *    Copyright (C) 2013 Loophole, LLC
+ *
+ *    Licensed under The Prosperity Public License 3.0.0
+ */-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+
+    <meta th:replace="~{_res/inc/header}"/>
+
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        $(document).ready(function () {
+
+            // submit form
+            $(".submit_btn").button().click(function () {
+                $(".save_aws_form_add").submit();
+            });
+
+        });
+        /*]]>*/
+    </script>
+
+    <script th:inline="javascript" th:if="${!#maps.isEmpty(fieldErrors) || !errors.empty}">
+        /*<![CDATA[*/
+        $(document).ready(function () {
+            new bootstrap.Modal($("#add_dialog")).show();
+        });
+        /*]]>*/
+    </script>
+
+    <title>Bastillion for EC2 - Set AWS Credentials</title>
+
+</head>
+<body>
+
+<div th:replace="~{_res/inc/navigation}"></div>
+
+<div class="container">
+
+    <h3>Set IAM Roles</h3>
+    <p>To allow Bastillion for EC2 to access your instance information, create one or more IAM roles with
+        AmazonEC2ReadOnlyAccess and enter the ARNs below. Each ARN should be placed on a separate line.</p>
+
+    <div th:replace="~{_res/inc/errors}"></div>
+
+    <div class="alert alert-success" th:if="${success}">
+        Success!
+        <div><span>Amazon Resource Names have been updated</span></div>
+    </div>
+
+    <form th:action="@{/manage/saveIAMRole.ktrl}" class="save_aws_form_add" method="post" autocomplete="off">
+        <input type="hidden" name="_csrf" th:value="${session._csrf}"/>
+
+        <table>
+            <tr>
+                <td style="vertical-align: top;">ARN(s)</td>
+                <td>
+
+                    <!-- MULTI-LINE TEXTAREA FOR MULTIPLE ARNs -->
+                    <textarea class="form-control"
+                              name="arnList"
+                              rows="6"
+                              placeholder="Enter one ARN per line&#10;arn:aws:iam::123456789012:role/ExampleRole1&#10;arn:aws:iam::987654321000:role/ExampleRole2"
+                              title="IAM Role ARNs"
+                              style="width: 500px;">[[${#strings.listJoin(arnList, '\n')}]]</textarea>
+
+                    <span class="error" th:text="${fieldErrors.get('arnList')}"></span>
+                </td>
+                <td style="vertical-align: top;">
+                    <button type="button" class="btn btn-primary submit_btn">Save</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    <h3>Public Key</h3>
+    <p>You’ll also need to register the SSH key below to allow for application authentication when provisioning EC2
+        instances.</p>
+
+    <pre style="white-space:pre-wrap;" class="form-control" th:text="${publicKey}"></pre>
+
+</div>
+</body>
+</html>

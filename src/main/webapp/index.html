@@ -1,0 +1,17 @@
+<!--/**
+ *    Copyright (C) 2013 Loophole, LLC
+ *
+ *    Licensed under The Prosperity Public License 3.0.0
+ */-->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta th:replace="~{_res/inc/header}">
+    <meta http-equiv="refresh" th:attr="content='0;url=' + @{'/login.ktrl?_csrf=' +  ${session._csrf}}">
+    <title>Bastillion for EC2</title>
+</head>
+
+<body></body>
+
+</html>
